@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+/*
+ * Samvok design tokens. Components use semantic names (primary, sam, attention,
+ * danger…); values switch between light and dark themes via [data-theme].
+ *   blue   – primary navigation and actions
+ *   orange – SAM and important interactions
+ *   yellow – attention states
+ *   red    – destructive warnings
+ */
+:root {
+  --c-canvas: #ffffff;
+  --c-surface: #ffffff;
+  --c-surface-2: #f3f6fc;
+  --c-line: #d3dbe8;
+  --c-fg: #111827;
+  --c-fg-soft: #374151;
+  --c-muted: #4b5563;
+  --c-primary: #1d4ed8;
+  --c-primary-strong: #1e40af;
+  --c-on-primary: #ffffff;
+  --c-primary-soft: #dbeafe;
+  --c-primary-ink: #1d4ed8;
+  --c-sam: #f97316;
+  --c-sam-strong: #ea580c;
+  --c-on-sam: #111827;
+  --c-sam-soft: #ffedd5;
+  --c-sam-ink: #c2410c;
+  --c-attention: #facc15;
+  --c-on-attention: #111827;
+  --c-attention-soft: #fef9c3;
+  --c-attention-ink: #713f12;
+  --c-danger: #dc2626;
+  --c-on-danger: #ffffff;
+  --c-danger-soft: #fee2e2;
+  --c-danger-ink: #b91c1c;
+  --c-focus: #f97316;
+  --c-logo-bubble: #1d4ed8;
+  --c-logo-wave: #f97316;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  /* Dark theme: black surfaces and orange only — no blue. */
+  --c-canvas: #090909;
+  --c-surface: #111111;
+  --c-surface-2: #191919;
+  --c-line: #2b2b2b;
+  --c-fg: #ffffff;
+  --c-fg-soft: #bdbdbd;
+  --c-muted: #bdbdbd;
+  --c-primary: #f97316;
+  --c-primary-strong: #fdba74;
+  --c-on-primary: #090909;
+  --c-primary-soft: #26140a;
+  --c-primary-ink: #fdba74;
+  --c-sam: #f97316;
+  --c-sam-strong: #fdba74;
+  --c-on-sam: #090909;
+  --c-sam-soft: #26140a;
+  --c-sam-ink: #fdba74;
+  --c-attention: #fdba74;
+  --c-on-attention: #090909;
+  --c-attention-soft: #221a10;
+  --c-attention-ink: #fdba74;
+  --c-danger: #ef4444;
+  --c-on-danger: #090909;
+  --c-danger-soft: #2a0e0e;
+  --c-danger-ink: #fca5a5;
+  --c-focus: #fdba74;
+  --c-logo-bubble: #f97316;
+  --c-logo-wave: #090909;
+  color-scheme: dark;
+}
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Noto Sans", "Noto Sans Devanagari", "Noto Sans Tamil", "Noto Sans Bengali", "Noto Sans Telugu", "Noto Sans Kannada", "Noto Sans Gujarati", "Noto Sans Gurmukhi", "Noto Sans Malayalam", "Noto Sans Oriya", sans-serif;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Noto Serif", serif;
+
+  --color-canvas: var(--c-canvas);
+  --color-surface: var(--c-surface);
+  --color-surface-2: var(--c-surface-2);
+  --color-line: var(--c-line);
+  --color-fg: var(--c-fg);
+  --color-fg-soft: var(--c-fg-soft);
+  --color-muted: var(--c-muted);
+  --color-primary: var(--c-primary);
+  --color-primary-strong: var(--c-primary-strong);
+  --color-on-primary: var(--c-on-primary);
+  --color-primary-soft: var(--c-primary-soft);
+  --color-primary-ink: var(--c-primary-ink);
+  --color-sam: var(--c-sam);
+  --color-sam-strong: var(--c-sam-strong);
+  --color-on-sam: var(--c-on-sam);
+  --color-sam-soft: var(--c-sam-soft);
+  --color-sam-ink: var(--c-sam-ink);
+  --color-attention: var(--c-attention);
+  --color-on-attention: var(--c-on-attention);
+  --color-attention-soft: var(--c-attention-soft);
+  --color-attention-ink: var(--c-attention-ink);
+  --color-danger: var(--c-danger);
+  --color-on-danger: var(--c-on-danger);
+  --color-danger-soft: var(--c-danger-soft);
+  --color-danger-ink: var(--c-danger-ink);
+
+  /* Legacy names kept as aliases so older components follow the theme. */
+  --color-ivory: var(--c-canvas);
+  --color-paper: var(--c-surface);
+  --color-sand: var(--c-surface-2);
+  --color-ink: var(--c-fg);
+  --color-ink-soft: var(--c-fg-soft);
+  --color-marigold: var(--c-sam);
+  --color-marigold-soft: var(--c-sam-soft);
+  --color-madder: var(--c-danger-ink);
+  --color-madder-soft: var(--c-danger-soft);
+  --color-peacock: var(--c-primary-ink);
+  --color-peacock-soft: var(--c-primary-soft);
+
+  --animate-pulse-ring: pulse-ring 1.6s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+  --animate-rise: rise 0.22s ease-out both;
+
+  @keyframes pulse-ring {
+    0% { transform: scale(1); opacity: 0.55; }
+    100% { transform: scale(1.65); opacity: 0; }
+  }
+  @keyframes rise {
+    from { transform: translateY(6px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+}
+
+html { font-size: 106.25%; } /* 17px base: readable at arm's length on a counter */
+html, body, #root { height: 100%; }
+body {
+  @apply bg-canvas text-fg font-sans antialiased;
+}
+
+:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; border-radius: 6px; }
+
+/* Quiet structural rule used under headers instead of decorative gradients. */
+.rule-brand { height: 4px; background: linear-gradient(to right, var(--c-primary) 0 70%, var(--c-sam) 70% 90%, var(--c-attention) 90% 100%); }
+[data-theme="dark"] .rule-brand { background: linear-gradient(to right, #c2410c, #f97316 70%, #fdba74); }
+
+/* Dark theme: subtle orange gradients on primary controls and selected states. */
+[data-theme="dark"] .bg-primary,
+[data-theme="dark"] .bg-sam { background-image: linear-gradient(180deg, #fb923c 0%, #f97316 55%, #ea580c 100%); }
+[data-theme="dark"] .bg-primary-soft,
+[data-theme="dark"] .bg-sam-soft { background-image: linear-gradient(180deg, rgb(249 115 22 / 0.14), rgb(194 65 12 / 0.08)); }
+[data-theme="dark"] [aria-current="page"].border-sam,
+[data-theme="dark"] [aria-pressed="true"] { box-shadow: inset 0 -2px 0 #f97316; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}

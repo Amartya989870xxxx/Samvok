@@ -1,0 +1,17 @@
+node_modules
+dist
+data
+backups
+*.db
+*.db-wal
+*.db-shm
+.env
+.env.*
+!.env.example
+.git
+.gitignore
+*.log
+.DS_Store
+.vscode
+.idea
+coverage

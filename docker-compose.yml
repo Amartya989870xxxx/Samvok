@@ -1,0 +1,23 @@
+services:
+  samvok:
+    build:
+      context: .
+      args:
+        VITE_YOUTUBE_VIDEO_ID: ${VITE_YOUTUBE_VIDEO_ID:-}
+    image: samvok:latest
+    container_name: samvok
+    ports:
+      - "3000:3000"
+    # .env is optional: without it the app starts with no external APIs configured.
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      PORT: "3000"
+      DATABASE_PATH: /data/samvok.db
+    volumes:
+      - samvok-data:/data
+    restart: unless-stopped
+
+volumes:
+  samvok-data:

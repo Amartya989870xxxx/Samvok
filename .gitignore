@@ -1,0 +1,21 @@
+node_modules/
+dist/
+coverage/
+
+# Secrets: never commit real keys (.env.example holds placeholders only)
+.env
+.env.*
+!.env.example
+
+# Local databases and backups (business data)
+data/
+backups/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+
+*.log
+.DS_Store
+.vscode/
+.idea/
